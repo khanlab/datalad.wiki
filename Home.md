@@ -20,7 +20,16 @@ This uses git-annex init to create a local repository
 
 ` datalad save`
 
-## 4. to share on github:
+## 4. make a remote to actually store the files
+In this example, using a local webserver
+* create a webserver with python:
+python -m SimpleHTTP 
+
+## 5. to share on github:
 `datalad create-sibling-github --github-organization ORGNAME REPONAME`
 
 Creates a github repository, and adds it as a remote to the local repository (named github, i.e. ` -s github`)
+
+At this point, the github repository
+
+## 5. 
