@@ -1,17 +1,26 @@
 # Getting started with Datalad / git-annex
 
-## Things to remember:
+## Tips/tricks:
+* Go through the git-annex walkthrough *first* https://git-annex.branchable.com/walkthrough/ before using datalad
 * git-annex puts files (symlink targets) in lock-down (read-only); to make changes you need to unlock them, then commit (commit automatically locks them again)
-* when you create a github sibling, you need to also make it aware of any special remotes (i.e. those to get the data)
+* when you create a github sibling, you need to also make *it* aware of any special remotes (i.e. those to get the data) see below
 
 
 ## 1. create a datalad dataset
 
-```datalad create```
+`datalad create`
 
 This uses git-annex init to create a local repository
 
 ## 2. add files to the repository
 
-``` datalad add```
+` datalad add sub-*`
 
+## 3. save state 
+
+` datalad save`
+
+## 4. to share on github:
+`datalad create-sibling-github --github-organization ORGNAME REPONAME`
+
+Creates a github repository, and adds it as a remote to the local repository (named github, i.e. ` -s github`)
