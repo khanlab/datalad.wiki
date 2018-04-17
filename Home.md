@@ -19,10 +19,7 @@ This uses git-annex init to create a local repository
 ```
 datalad add sub-*
 ```
-
-## 3. save state 
-
-` datalad save`
+* note this does an implicit `datalad save` as well
 
 ## 4. make a remote to actually store the files
 
