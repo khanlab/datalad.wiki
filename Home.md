@@ -28,7 +28,14 @@ In this example, using a local webserver, created with python, to host the files
 ```
 mkdir ~/public_html
 cd ~/public_html
+```
+For Python2:
+```
 python -m SimpleHTTPServer
+```
+For Python3:
+```
+python -m http.server
 ```
 * Back in your datalad repository, add this url as a sibling (git remote)
 `datalad create-sibling --ui true --target-url http://LOCALHOSTNAME:8000/DATASETNAME USER@LOCALHOSTNAME:~/public_html`
