@@ -23,29 +23,34 @@ datalad add sub-*
 
 ## 4. make a remote to actually store the files
 
-In this example, using a local webserver, created with python, to host the files, along with a datalad-created webpage.
+In this example, using another system with ssh access, creating a webserver (python) to host the files, along with a datalad-created webpage.
 * To start the server, run the following in a background terminal (creates server on port 8000):
 ```
-mkdir ~/public_html
-cd ~/public_html
+ssh REMOTEHOST
+mkdir ~/pub_html
+cd ~/pub_html
+#one of:
+python -m SimpleHTTPServer #if python2
+python -m http.server #if python3
 ```
-For Python2:
-```
-python -m SimpleHTTPServer
-```
-For Python3:
-```
-python -m http.server
-```
-* Back in your datalad repository, add this url as a sibling (git remote)
-`datalad create-sibling --ui true --target-url http://LOCALHOSTNAME:8000/DATASETNAME USER@LOCALHOSTNAME:~/public_html`
-* the `--ui true` flag creates a index.html for the datalad dataset
-* this could have also been a remote webserver with ssh access
+* Back in your datalad repository, the command create-sibling creates a git annex remote with ssh access. 
+* For http access, you need to also use the  --as-common-datasrc and  --target-url options to make a type=git special remote 
+`datalad create-sibling --ui true --target-url http://neuron.imaging.robarts.ca:8000/deepbrain7T/.git alik@neuron.imaging.robarts.ca:pub_html/deepbrain7T --as-common-datasrc webgit -s webserver`
+* Note: the `--ui true` flag creates a index.html for the datalad dataset
+
+* Now, for those that can access that webserver, can go to:
+http://REMOTEHOST:8000/DATASETNAME
+* note: no data is on the server yet! not even links; need to publish to the sibling:
+`datalad publish --to webserver`
+* At this point, the links are there, but no actual files! To make it transfer files:
+`datalad publish --to webserver --transfer-data all`
 
 ## 5. to share on github:
-`datalad create-sibling-github --github-organization ORGNAME REPONAME`
 
 Creates a github repository, and adds it as a remote to the local repository (named github, i.e. ` -s github`)
+`datalad create-sibling-github --github-organization ORGNAME REPONAME --publish-depends webserver`
+* the --publish-depends ensures that if you publish to github, it first does a publish to webserver
+*
 
 At this point, the github repository will have git annex symlinks, but no special remotes to actually retrieve the data. To do this, need to (see if there is better way to do this):
 
