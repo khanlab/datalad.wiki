@@ -21,7 +21,7 @@ datalad add sub-*
 ```
 * note this does an implicit `datalad save` as well
 
-## 4. make a remote to actually store the files
+## 3. Create a webserver to host the files
 
 In this example, using another system with ssh access, creating a webserver (python) to host the files, along with a datalad-created webpage.
 * To start the server, run the following in a background terminal (creates server on port 8000):
@@ -33,6 +33,9 @@ cd ~/pub_html
 python -m SimpleHTTPServer #if python2
 python -m http.server #if python3
 ```
+
+## 4. Setup the remote ssh/web server as a sibling to the datalad repository
+
 * Back in your datalad repository, the command create-sibling creates a git annex remote with ssh access. 
 * For http access, you need to also use the  --as-common-datasrc and  --target-url options to make a type=git special remote 
 `datalad create-sibling --ui true --target-url http://neuron.imaging.robarts.ca:8000/deepbrain7T/.git alik@neuron.imaging.robarts.ca:pub_html/deepbrain7T --as-common-datasrc webgit -s webserver`
@@ -45,27 +48,32 @@ http://REMOTEHOST:8000/DATASETNAME
 * At this point, the links are there, but no actual files! To make it transfer files:
 `datalad publish --to webserver --transfer-data all`
 
-## 5. to share on github:
+## 5. To share on github:
 
 Creates a github repository, and adds it as a remote to the local repository (named github, i.e. ` -s github`)
 `datalad create-sibling-github --github-organization ORGNAME REPONAME --publish-depends webserver`
 * the --publish-depends ensures that if you publish to github, it first does a publish to webserver
-*
+* to populate the repository, do a publish:
+`datalad publish --to github
 
-At this point, the github repository will have git annex symlinks, but no special remotes to actually retrieve the data. To do this, need to (see if there is better way to do this):
-
+Now, for another user to get the files, just need to:
 ```
-cd ~/
 git clone http://github.com/ORGNAME/REPONAME mygitrepo
 cd mygitrepo
-git remote add webserver http://REMOTE_SERVER_NAME:8000/datalad/.git
-git annex enableremote webserver
-git annex sync  # could datalad update be used instead?
+git annex enableremote webgit #this was from create-sibling --as-common-datasrc
+datalad get . # or git annex get, or git annex sync
 ```
+* Note: if you try to get without enableremote first, will complain about repositories not available..
+* Note 2: of course, the user needs to be able to access that webserver to get the files 
 
-## 5. 
+
+## 6: Metadata
+
+
 
 
 ## Things I still need to clarify/try out:
-* datasets and sub-datasets -- how datalad deals with them, and what underlying git-annex/git representation is
-* using other special remotes (dropbox, S3 etc..)
+* datasets and sub-datasets -- uses git submodules ; unfamiliar with this..
+* using other special remotes (dropbox, S3 etc..);  dropbox uses a wrapper on rclone, has been finicky to get working on mac os x
+* 
+
