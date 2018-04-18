@@ -69,11 +69,17 @@ datalad get . # or git annex get, or git annex sync
 
 ## 6: Metadata
 
+Running the following command aggregates metadata into a .datalad/meta/meta.json
+`datalad aggregate-metadata --guess-native-type`
 
+* uses some referenced schemas to do this?? http://docs.datalad.org/en/latest/metadata.html
+
+Can then search with e.g.:
+`datalad search -s author Khan -R`
 
 
 ## Things I still need to clarify/try out:
 * datasets and sub-datasets -- uses git submodules ; unfamiliar with this..
 * using other special remotes (dropbox, S3 etc..);  dropbox uses a wrapper on rclone, has been finicky to get working on mac os x
-* 
+* more details on metadata handling
 
